@@ -1,0 +1,297 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {}
+
+Group {
+  Anchor: (Width: 1036, Height: 684);
+  LayoutMode: Left;
+
+  // CENTER COLUMN: Sorter Deposit (Single 18 or Double 36) + Player Inventory
+  Group {
+    Anchor: (Width: 510);
+    LayoutMode: Top;
+
+    Group #SorterSingleBox {
+      Anchor: (Width: 510, Height: 230);
+      Visible: true;
+
+      $C.@Container {
+        Anchor: (Width: 510, Height: 230);
+
+        #Title {
+          Group {
+            LayoutMode: Left;
+
+            $C.@Title {
+              @Text = %server.customUI.chestButler.sorterTitle;
+            }
+
+            Group {
+              FlexWeight: 1;
+            }
+
+            $C.@SmallSecondaryTextButton #MixChestsSingleBtn {
+              @Anchor = (Width: 146, Right: 10);
+              @Text = %server.customUI.chestButler.mixOn;
+              TooltipText: %server.customUI.chestButler.mixTooltip;
+              TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+            }
+          }
+        }
+
+        #Content {
+          LayoutMode: Top;
+
+          Group #ChestSlotsSingle {
+            Anchor: (Width: 468, Height: 104, Bottom: 10);
+            LayoutMode: LeftCenterWrap;
+          }
+
+          $C.@TextButton #StoreButtonSingle {
+            @Text = %server.customUI.chestButler.storeButton;
+          }
+        }
+      }
+    }
+
+    Group #SorterDoubleBox {
+      Anchor: (Width: 510, Height: 334);
+      Visible: false;
+
+      $C.@Container {
+        Anchor: (Width: 510, Height: 334);
+
+        #Title {
+          Group {
+            LayoutMode: Left;
+
+            $C.@Title {
+              @Text = %server.customUI.chestButler.sorterTitle;
+            }
+
+            Group {
+              FlexWeight: 1;
+            }
+
+            $C.@SmallSecondaryTextButton #MixChestsDoubleBtn {
+              @Anchor = (Width: 146, Right: 10);
+              @Text = %server.customUI.chestButler.mixOn;
+              TooltipText: %server.customUI.chestButler.mixTooltip;
+              TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+            }
+          }
+        }
+
+        #Content {
+          LayoutMode: Top;
+
+          Group #ChestSlotsDouble {
+            Anchor: (Width: 468, Height: 208, Bottom: 10);
+            LayoutMode: LeftCenterWrap;
+          }
+
+          $C.@TextButton #StoreButtonDouble {
+            @Text = %server.customUI.chestButler.storeButton;
+          }
+        }
+      }
+    }
+
+    Group {
+      Anchor: (Width: 510, Height: 340, Top: 10);
+
+      $C.@Container {
+        Anchor: (Width: 510, Height: 340);
+
+        #Title {
+          Group {
+            LayoutMode: Left;
+
+            $C.@Title {
+              @Text = %server.customUI.chestButler.inventoryTitle;
+            }
+
+            Group {
+              FlexWeight: 1;
+            }
+
+            $C.@SmallSecondaryTextButton #IncludeHotbarBtn {
+              @Anchor = (Width: 162, Right: 6);
+              @Text = %server.customUI.chestButler.includeHotbarOff;
+              TooltipText: %server.customUI.chestButler.includeHotbarTooltip;
+              TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+            }
+
+            $C.@SmallSecondaryTextButton #DepositAllBtn {
+              @Anchor = (Width: 118, Right: 10);
+              @Text = %server.customUI.chestButler.depositAll;
+            }
+          }
+        }
+
+        #Content {
+          LayoutMode: Top;
+
+          Group #StorageSlots {
+            Anchor: (Width: 468, Height: 208, Bottom: 8);
+            LayoutMode: LeftCenterWrap;
+          }
+
+          Group #HotbarSlots {
+            Anchor: (Width: 468, Height: 52);
+            LayoutMode: LeftCenterWrap;
+          }
+        }
+      }
+    }
+  }
+
+  // SIDE COLUMN: Network Extractor (Search + Puller) & Nearby Chest Filter Manager + '?' Tooltip
+  Group {
+    Anchor: (Width: 510, Height: 580, Left: 16);
+
+    $C.@Container {
+      Anchor: (Width: 510, Height: 580);
+
+      #Title {
+        Group {
+          LayoutMode: Left;
+
+          Group #PullerTitleWrap {
+            LayoutMode: Left;
+            Visible: true;
+
+            $C.@Title {
+              @Text = %server.customUI.chestButler.pullerTitle;
+            }
+
+            Label #FreeSpaceLabel {
+              Anchor: (Left: -8, Right: 4);
+              Style: (
+                FontSize: 13,
+                TextColor: #8ee6a8,
+                VerticalAlignment: Center,
+                RenderBold: true
+              );
+              Text: "";
+            }
+          }
+
+          Group #ChestsTitleWrap {
+            Visible: false;
+            $C.@Title {
+              @Text = %server.customUI.chestButler.chestsTitle;
+            }
+          }
+
+          Group {
+            FlexWeight: 1;
+          }
+
+          $C.@SmallSecondaryTextButton #ToggleTabBtn {
+            @Anchor = (Width: 124, Right: 6);
+            @Text = %server.customUI.chestButler.tabChests;
+          }
+
+          $C.@SmallSecondaryTextButton #HelpBtn {
+            @Anchor = (Width: 34, Right: 10);
+            @Text = "?";
+            TooltipText: %server.customUI.chestButler.shiftFTooltip;
+            TextTooltipStyle: $C.@DefaultTextTooltipStyle;
+          }
+        }
+      }
+
+      #Content {
+        LayoutMode: Top;
+
+        Group #WarningBanner {
+          Visible: false;
+          Anchor: (Height: 34, Bottom: 8);
+          Padding: (Horizontal: 8);
+          Background: #4d2222;
+          LayoutMode: CenterMiddle;
+
+          Label #WarningLabel {
+            Style: (
+              FontSize: 13,
+              TextColor: #ffbe76,
+              RenderBold: true,
+              HorizontalAlignment: Center,
+              VerticalAlignment: Center,
+              Wrap: true
+            );
+            Text: "";
+          }
+        }
+
+        Group #InfoBanner {
+          Visible: false;
+          Anchor: (Height: 30, Bottom: 8);
+          Padding: (Horizontal: 8);
+          Background: #1c3a2b;
+          LayoutMode: CenterMiddle;
+
+          Label #InfoLabel {
+            Style: (
+              FontSize: 13,
+              TextColor: #8ee6a8,
+              RenderBold: true,
+              HorizontalAlignment: Center,
+              VerticalAlignment: Center
+            );
+            Text: "";
+          }
+        }
+
+        Group #PullerPanel {
+          FlexWeight: 1;
+          LayoutMode: Top;
+          Visible: true;
+
+          Group {
+            LayoutMode: Left;
+            Anchor: (Bottom: 8, Height: 38);
+
+            $C.@TextField #SearchInput {
+              @Anchor = (Left: 0);
+              FlexWeight: 1;
+              PlaceholderText: %server.customUI.chestButler.searchPlaceholder;
+            }
+          }
+
+          Group #List {
+            FlexWeight: 1;
+            Anchor: (Bottom: 10);
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          }
+
+          $C.@TextButton #TidyButton {
+            @Text = %server.customUI.chestButler.tidyButton;
+          }
+        }
+
+        Group #ChestsPanel {
+          FlexWeight: 1;
+          LayoutMode: Top;
+          Visible: false;
+
+          Label {
+            Text: %server.customUI.chestButler.crouchHint;
+            Anchor: (Bottom: 8);
+            Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+          }
+
+          Group #ChestList {
+            FlexWeight: 1;
+            LayoutMode: TopScrolling;
+            ScrollbarStyle: $C.@DefaultScrollbarStyle;
+          }
+        }
+      }
+    }
+  }
+}
+
+$C.@BackButton {}

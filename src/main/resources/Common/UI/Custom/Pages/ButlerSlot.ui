@@ -1,0 +1,41 @@
+$C = "../Common.ui";
+
+Group {
+  Anchor: (Width: 52, Height: 52);
+  Padding: 1;
+
+  ItemSlotButton #Btn {
+    Anchor: (Full: 0);
+    LayoutMode: Full;
+    Padding: 2;
+    Style: (
+      Default: (Background: #223040),
+      Hovered: (Background: #c9a050),
+      Pressed: (Background: #a08040),
+      Disabled: (Background: #18222e),
+      Sounds: $C.@ButtonSounds,
+    );
+
+    Group {
+      Anchor: (Full: 0);
+      Background: #141d27;
+
+      ItemSlot #Icon {
+        Anchor: (Full: 0);
+        ShowQualityBackground: true;
+      }
+
+      Label #Qty {
+        Anchor: (Right: 3, Bottom: 1);
+        Style: (
+          FontSize: 12,
+          TextColor: #ffffff,
+          HorizontalAlignment: End,
+          VerticalAlignment: End,
+          RenderBold: true,
+        );
+        Text: "";
+      }
+    }
+  }
+}

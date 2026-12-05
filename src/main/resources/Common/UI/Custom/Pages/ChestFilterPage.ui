@@ -1,0 +1,89 @@
+$C = "../Common.ui";
+
+$C.@PageOverlay {}
+
+$C.@Container {
+  Anchor: (Width: 490, Height: 422);
+
+  #Title {
+    $C.@Title {
+      @Text = %server.customUI.chestButler.filterTitle;
+    }
+  }
+
+  #Content {
+    LayoutMode: Top;
+
+    Group {
+      LayoutMode: Left;
+      Anchor: (Height: 48, Bottom: 10);
+      Padding: (Horizontal: 8, Vertical: 4);
+      Background: #000000(0.22);
+
+      ItemSlot #ChestIcon {
+        Anchor: (Width: 40, Height: 40);
+        ShowQualityBackground: true;
+      }
+
+      Group {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Padding: (Left: 10);
+
+        Label #ChestName {
+          Style: (RenderBold: true, FontSize: 15);
+        }
+
+        Label #ChestPos {
+          Style: (FontSize: 12, TextColor: #878e9c);
+        }
+      }
+    }
+
+    Label {
+      Text: %server.customUI.chestButler.filterDesc;
+      Anchor: (Bottom: 8);
+      Style: (FontSize: 13, TextColor: #96a9be, Wrap: true);
+    }
+
+    Group {
+      Anchor: (Height: 44, Bottom: 10);
+      Padding: (Horizontal: 8, Vertical: 4);
+      Background: #18293b;
+      LayoutMode: CenterMiddle;
+
+      Label #ModeSummary {
+        Style: (
+          FontSize: 12,
+          TextColor: #8ee6a8,
+          RenderBold: true,
+          HorizontalAlignment: Center,
+          VerticalAlignment: Center,
+          Wrap: true
+        );
+        Text: "";
+      }
+    }
+
+    $C.@SecondaryTextButton #ModeCategory {
+      @Anchor = (Bottom: 8);
+      @Text = %server.customUI.chestButler.modeCategory;
+    }
+
+    $C.@SecondaryTextButton #ModeStrictType {
+      @Anchor = (Bottom: 8);
+      @Text = %server.customUI.chestButler.modeStrictType;
+    }
+
+    $C.@SecondaryTextButton #ModeItems {
+      @Anchor = (Bottom: 8);
+      @Text = %server.customUI.chestButler.modeItems;
+    }
+
+    $C.@SecondaryTextButton #ModeBlocked {
+      @Text = %server.customUI.chestButler.modeBlocked;
+    }
+  }
+}
+
+$C.@BackButton {}

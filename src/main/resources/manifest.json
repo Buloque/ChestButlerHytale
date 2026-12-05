@@ -1,0 +1,16 @@
+{
+  "Group": "ChestButler",
+  "Name": "ChestButler",
+  "Version": "0.1.0",
+  "Description": "Unified storage hub: auto-sort or mix into nearby chests, search & extract items, organize chests, and configure per-chest filters.",
+  "Authors": [
+    {
+      "Name": "Buloque",
+      "Url": "https://github.com/Buloque/ChestButlerHytale"
+    }
+  ],
+  "Website": "https://github.com/Buloque/ChestButlerHytale",
+  "Main": "com.chestbutler.hytale.ChestButlerPlugin",
+  "ServerVersion": ">=0.7.0",
+  "IncludesAssetPack": true
+}

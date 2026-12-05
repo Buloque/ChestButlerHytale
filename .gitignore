@@ -1,0 +1,10 @@
+.gradle/
+build/
+.idea/
+.vscode/
+.agent/
+.agents/
+AGENTS.md
+AGENT_INSTRUCTIONS.md
+graphify-out/
+

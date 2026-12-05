@@ -1,0 +1,68 @@
+{
+  "TranslationProperties": {
+    "Name": "server.items.ChestButler_Chest_Large.name",
+    "Description": "server.items.ChestButler_Chest.description"
+  },
+  "PlayerAnimationsId": "Block",
+  "Categories": [ "Furniture.Containers" ],
+  "Icon": "Icons/ItemsGenerated/Furniture_Crude_Chest_Large.png",
+  "IconProperties": {
+    "Rotation": [ 22.5, 45, 22.5 ],
+    "Scale": 0.5,
+    "Translation": [ 13, -9 ]
+  },
+  "BlockType": {
+    "BlockParticleSetId": "Wood",
+    "BlockSoundSetId": "Wood",
+    "PhysicalMaterialId": "Wood",
+    "CustomModel": "Blocks/Decorative_Sets/Crude/Chest.blockymodel",
+    "CustomModelTexture": [
+      { "Texture": "Blocks/Decorative_Sets/Crude/Chest_Texture.png", "Weight": 1 }
+    ],
+    "DrawType": "Model",
+    "Flags": {},
+    "Gathering": {
+      "Breaking": {
+        "GatherType": "Woods",
+        "DropList": {
+          "Container": {
+            "Type": "Single",
+            "Item": {
+              "ItemId": "ChestButler_Chest",
+              "QuantityMin": 2,
+              "QuantityMax": 2
+            }
+          }
+        }
+      }
+    },
+    "HitboxType": "Chest_Large",
+    "Material": "Solid",
+    "Opacity": "Transparent",
+    "ParticleColor": "#63412c",
+    "State": {
+      "Definitions": {
+        "CloseWindow": {
+          "InteractionSoundEventId": "SFX_Chest_Wooden_Close",
+          "CustomModelAnimation": "Blocks/Animations/Chest/Chest_Close.blockyanim"
+        },
+        "OpenWindow": {
+          "InteractionSoundEventId": "SFX_Chest_Wooden_Open",
+          "CustomModelAnimation": "Blocks/Animations/Chest/Chest_Open.blockyanim"
+        }
+      }
+    },
+    "BlockEntity": { "Components": { "ItemContainerBlock": { "Capacity": 36 } } },
+    "Supporting": { "Up": [ { "FaceType": "Full" } ] },
+    "Support": { "Down": [ { "FaceType": "Full" } ] },
+    "VariantRotation": "NESW",
+    "InteractionHint": "server.interactionHints.openDoor",
+    "Interactions": { "Use": "Open_Container" },
+    "TextureComputedColor": "#462D1C"
+  },
+  "Tags": { "Type": [ "Furniture" ], "Family": [ "ChestButler" ] },
+  "Scale": 0.6,
+  "Variant": true,
+  "ItemSoundSetId": "ISS_Blocks_Wood",
+  "MaxStack": 25
+}

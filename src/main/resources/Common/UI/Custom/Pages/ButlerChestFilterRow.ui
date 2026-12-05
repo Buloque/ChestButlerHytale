@@ -1,0 +1,32 @@
+$C = "../Common.ui";
+
+Group {
+  LayoutMode: Left;
+  Anchor: (Height: 46, Bottom: 3);
+  Padding: (Horizontal: 6, Vertical: 4);
+  Background: #000000(0.22);
+
+  ItemSlot #Icon {
+    Anchor: (Width: 36, Height: 36);
+    ShowQualityBackground: true;
+  }
+
+  Group {
+    FlexWeight: 1;
+    LayoutMode: Top;
+    Padding: (Left: 8, Right: 6);
+
+    Label #Name {
+      Style: (RenderBold: true, FontSize: 14);
+    }
+
+    Label #Pos {
+      Style: (FontSize: 12, TextColor: #878e9c);
+    }
+  }
+
+  $C.@SmallSecondaryTextButton #ModeBtn {
+    @Anchor = (Width: 196);
+    @Text = "";
+  }
+}
