@@ -34,8 +34,8 @@
 
 ## Installation
 
-1. Download `ChestButler-0.1.0.jar`.
-2. Place it inside your Hytale `UserData/Mods` folder (or server `Mods` directory).
+1. Download `ChestButler-0.2.0.jar` (supports **Hytale 0.8.0+**).
+2. Place it inside your Hytale `UserData/Mods` folder (or server `Mods` directory), removing any older `ChestButler-*.jar`.
 3. Launch Hytale — both the server plugin and custom UI/item asset pack load automatically from the single `.jar`.
 
 ---

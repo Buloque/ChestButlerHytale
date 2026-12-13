@@ -1,7 +1,7 @@
 # Guia Completo para Publicar no CurseForge — ChestButler
 
 Arquivos já preparados na pasta do projeto:
-- **Arquivo do Mod (`.jar` pronto para upload):** `build/libs/ChestButler-0.1.0.jar`
+- **Arquivo do Mod (`.jar` pronto para upload):** `build/libs/ChestButler-0.2.0.jar` (Hytale `0.8.0+`)
 - **Ícone oficial (`512x512` PNG, sem texto, original):** `curseforge/chestbutler-icon.png`
 - **Licença:** `LICENSE` (MIT)
 - **README base:** `README.md`
@@ -85,27 +85,23 @@ Assim que a página do projeto abrir no painel de autor (ela ainda ficará como 
 1. Vá na aba **Files** -> clique em **Upload File**.
 2. **File:** selecione:
    ```text
-   build/libs/ChestButler-0.1.0.jar
+   build/libs/ChestButler-0.2.0.jar
    ```
    *(Importante: envie apenas o `.jar`, nunca o `.zip` antigo).*
 3. **Display Name (Nome de exibição do arquivo):**
    ```text
-   ChestButler v0.1.0
+   ChestButler v0.2.0 (Hytale 0.8.0+)
    ```
 4. **Release Type (Tipo de lançamento):**
-   - Escolha **Release** (recomendado para aparecer como download principal no aplicativo do CurseForge) ou **Beta**.
+   - Escolha **Release** (recomendado para aparecer como download principal no aplicativo do CurseForge e no Mod Browser in-game do Hytale 0.8) ou **Beta**.
 5. **Changelog (Notas da versão):**
    ```markdown
-   Initial release (v0.1.0):
-   - Added craftable Butler Chest (18 slots) & Large Butler Chest (36 slots).
-   - Added auto-store with Mix ON/OFF toggle and persistent space warnings.
-   - Added Deposit All with Hotbar ON/OFF toggle, double-click, and Shift+Drag sweep.
-   - Added Network Extractor with free-slot counter, search, and Organize Chests.
-   - Added per-chest filters via Shift+F (Default, Same Type Only, Existing Items, Blocked).
-   - Added full multiplayer sync and EN-US / PT-BR translations.
+   Update for Hytale 0.8.0 (v0.2.0):
+   - Updated compatibility and ServerVersion requirement for Hytale 0.8.0+.
+   - Updated stack-matching key for Hytale 0.8.0 ItemStack quality overrides and max durability so items with distinct quality/durability never merge improperly.
    ```
 6. **Supported Game Versions / Environment:**
-   - Marque a versão atual do **Hytale** disponível na lista (`0.7.x` / versão atual listada pelo CurseForge).
+   - Marque a nova versão **0.8 / 0.8.0** do **Hytale** disponível na lista do CurseForge.
    - Se pedir **Environment**, marque **Server** e **Client** (pois inclui o Asset Pack embutido para Singleplayer e Multiplayer).
 7. Clique em **Submit File**.
 

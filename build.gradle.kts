@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.chestbutler"
-version = "0.1.0"
+version = "0.2.0"
 
 val hytaleRoot = System.getenv("HYTALE_ROOT")
     ?: "${System.getProperty("user.home").replace('\\', '/')}/AppData/Roaming/Hytale"
@@ -29,6 +29,9 @@ tasks.test {
 
 tasks.register<Copy>("deployMod") {
     dependsOn(tasks.jar)
+    doFirst {
+        fileTree("$hytaleRoot/UserData/Mods") { include("ChestButler-*.jar") }.forEach { it.delete() }
+    }
     from(tasks.jar)
     into("$hytaleRoot/UserData/Mods")
 }

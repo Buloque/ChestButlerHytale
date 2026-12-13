@@ -45,11 +45,16 @@ public final class ContainerAdapter implements StorageContainerAdapter {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public ChestSlotView get(int slot) {
         ItemStack s = container.getItemStack((short) slot);
         if (ItemStack.isEmpty(s)) return null;
         return new ChestSlotView(
-                s.getItemId() + "|" + s.getMetadata() + "|" + s.getDurability(),
+                s.getItemId()
+                        + "|" + s.getMetadata()
+                        + "|" + s.getDurability()
+                        + "|" + s.getMaxDurability()
+                        + "|" + s.getQualityIndex(),
                 categoryOf(s.getItem()),
                 s.getQuantity(),
                 s);
